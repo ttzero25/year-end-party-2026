@@ -22,6 +22,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font-family: "Gowun Dodum", sans-serif;
+  transition: color 350ms ease, background-color 350ms ease;
 }
 
 a {
@@ -56,6 +57,45 @@ a {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 44px);
+}
+
+.theme-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+.theme-switch button {
+  min-width: 58px;
+  padding: 6px 10px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.theme-switch button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.theme-switch button:focus-visible,
+.topbar a:focus-visible,
+.scroll-cue:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
 }
 
 .brand {
@@ -358,6 +398,161 @@ footer p {
   margin: 0;
 }
 
+/* NIGHT — 같은 파티를 완전히 다른 포스터 문법으로 보여주는 두 번째 디자인 */
+body[data-theme="night"] {
+  --ink: #f7f3e8;
+  --paper: #09090c;
+  --acid: #c7ff35;
+  --pink: #ff4f85;
+  --blue: #9b72ff;
+  --line: rgba(247, 243, 232, 0.18);
+}
+
+body[data-theme="night"] .topbar {
+  background: rgba(9, 9, 12, 0.72);
+  border-color: rgba(247, 243, 232, 0.45);
+}
+
+body[data-theme="night"] .theme-switch button[aria-pressed="true"] {
+  color: #09090c;
+  background: var(--acid);
+  box-shadow: 0 0 18px rgba(199, 255, 53, 0.38);
+}
+
+body[data-theme="night"] .hero {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 79, 133, 0.2), transparent 22rem),
+    radial-gradient(circle at 82% 75%, rgba(155, 114, 255, 0.27), transparent 27rem),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 38px, rgba(255, 255, 255, 0.025) 39px 40px),
+    #09090c;
+}
+
+body[data-theme="night"] .hero::before,
+body[data-theme="night"] .hero::after {
+  content: "✦";
+  position: absolute;
+  z-index: 0;
+  color: var(--acid);
+  font-size: clamp(5rem, 12vw, 12rem);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+body[data-theme="night"] .hero::before {
+  top: 10%;
+  right: 7%;
+  transform: rotate(18deg);
+}
+
+body[data-theme="night"] .hero::after {
+  bottom: 7%;
+  left: 4%;
+  color: var(--pink);
+  transform: rotate(-14deg);
+}
+
+body[data-theme="night"] .hero__eyebrow,
+body[data-theme="night"] .marquee-stack,
+body[data-theme="night"] .scroll-cue {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-theme="night"] .hero__eyebrow {
+  color: var(--acid);
+}
+
+body[data-theme="night"] .marquee-stack {
+  transform: none;
+}
+
+body[data-theme="night"] .marquee-row {
+  border-color: rgba(247, 243, 232, 0.26);
+}
+
+body[data-theme="night"] .marquee-row:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+body[data-theme="night"] .marquee-copy span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+  text-shadow: 0 0 26px rgba(247, 243, 232, 0.08);
+}
+
+body[data-theme="night"] .marquee-row:nth-child(3) .marquee-copy span,
+body[data-theme="night"] .marquee-row:nth-child(5) .marquee-copy span {
+  color: var(--ink);
+  -webkit-text-stroke: 0;
+}
+
+body[data-theme="night"] .marquee-copy em,
+body[data-theme="night"] .marquee-row:nth-child(even) .marquee-copy em {
+  width: auto;
+  height: auto;
+  padding: 0.55em 0.8em 0.48em;
+  color: #09090c;
+  background: var(--acid);
+  border-color: var(--acid);
+  border-radius: 0;
+  box-shadow: 0 0 22px rgba(199, 255, 53, 0.44);
+  transform: rotate(-4deg);
+}
+
+body[data-theme="night"] .marquee-row:nth-child(even) .marquee-copy em {
+  color: white;
+  background: var(--pink);
+  border-color: var(--pink);
+  box-shadow: 0 0 22px rgba(255, 79, 133, 0.44);
+  transform: rotate(4deg);
+}
+
+body[data-theme="night"] .lineup {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 50% 10%, rgba(155, 114, 255, 0.3), transparent 34rem),
+    #09090c;
+  background-size: 42px 42px, 42px 42px, auto, auto;
+  border-color: rgba(247, 243, 232, 0.5);
+}
+
+body[data-theme="night"] .lineup__intro h2 {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+body[data-theme="night"] .lineup__grid {
+  border-color: rgba(247, 243, 232, 0.55);
+  box-shadow: 0 0 70px rgba(155, 114, 255, 0.2);
+}
+
+body[data-theme="night"] .panel {
+  background: rgba(14, 14, 20, 0.76);
+  backdrop-filter: blur(14px);
+}
+
+body[data-theme="night"] .panel + .panel,
+body[data-theme="night"] .panel__heading {
+  border-color: rgba(247, 243, 232, 0.5);
+}
+
+body[data-theme="night"] .guest-count {
+  color: #09090c;
+  background: var(--acid);
+  border-color: var(--acid);
+  box-shadow: 0 0 22px rgba(199, 255, 53, 0.35);
+}
+
+body[data-theme="night"] .schedule__list small {
+  color: var(--acid);
+}
+
+body[data-theme="night"] footer {
+  color: #09090c;
+  background: var(--acid);
+}
+
 @keyframes move-left {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -396,6 +591,11 @@ footer p {
 
   .topbar__link {
     display: none;
+  }
+
+  .theme-switch button {
+    min-width: 54px;
+    padding-inline: 8px;
   }
 
   .hero {
