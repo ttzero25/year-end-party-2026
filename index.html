@@ -11,8 +11,95 @@
     <title>끝과 시작 사이 — 2026 연말 파티</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
-    <header class="topbar">
+  <body class="gate-active">
+    <section class="invitation-gate" id="invitation-gate" aria-label="초대장 확인">
+      <div class="gate-noise" aria-hidden="true"></div>
+      <p class="gate-corner gate-corner--top">PRIVATE INVITATION · 2026</p>
+      <p class="gate-corner gate-corner--bottom">AUTHORIZED GUESTS ONLY</p>
+
+      <div class="gate-stage gate-stage--form" data-gate-stage="form">
+        <p class="gate-kicker">BEFORE THE PARTY</p>
+        <h1>초대장을<br />확인할게요<span>.</span></h1>
+        <form class="identity-form" id="identity-form" novalidate>
+          <fieldset>
+            <legend>학과를 입력해주세요</legend>
+            <div class="department-toggle">
+              <label>
+                <input type="radio" name="department" value="컴퓨터학부" checked />
+                <span>컴퓨터학부</span>
+              </label>
+              <label>
+                <input type="radio" name="department" value="AI소프트웨어학부" />
+                <span>AI소프트웨어학부</span>
+              </label>
+            </div>
+          </fieldset>
+          <label class="name-field" for="guest-name">
+            <span>이름을 입력해주세요</span>
+            <input id="guest-name" name="guest-name" type="text" autocomplete="name" maxlength="20" placeholder="이름" />
+          </label>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button class="gate-button gate-button--primary" type="submit">확인</button>
+        </form>
+      </div>
+
+      <div class="gate-stage gate-stage--scan" data-gate-stage="scan" hidden>
+        <div class="cell-progress" role="progressbar" aria-label="초대장 확인 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="cell-progress__field" id="cell-progress-field" aria-hidden="true"></div>
+          <div class="cell-progress__wash" aria-hidden="true"></div>
+          <strong id="progress-value">0%</strong>
+        </div>
+        <div class="scan-messages" aria-live="polite">
+          <p data-scan-message="invite">초대장을 확인하고 있어요<span>...</span></p>
+          <p data-scan-message="identity">본인 확인을 하고 있어요<span>...</span></p>
+        </div>
+      </div>
+
+      <div class="gate-stage gate-stage--mismatch" data-gate-stage="mismatch" hidden>
+        <p class="gate-kicker">WAIT A SECOND</p>
+        <h2>흠<span>...</span></h2>
+        <p class="mismatch-copy">
+          <strong id="mismatch-department">컴퓨터학부</strong>의
+          <strong><span id="mismatch-name"></span> 님</strong><br />
+          일치하지 않는 게 있어요.<br />혹시 제가 수정해도 될까요?
+        </p>
+        <div class="choice-buttons">
+          <button class="gate-button gate-button--yes" type="button" data-correction-choice="yes">네</button>
+          <button class="gate-button gate-button--what" type="button" data-correction-choice="what">무슨 소리야?</button>
+        </div>
+      </div>
+
+      <div class="gate-stage gate-stage--glitch" data-gate-stage="glitch" hidden>
+        <p class="gate-kicker">REWRITING GUEST DATA</p>
+        <div class="glitch-terminal">
+          <p>DEPARTMENT</p>
+          <strong id="glitch-department">컴퓨터학부</strong>
+          <span class="terminal-line" aria-hidden="true"></span>
+          <small id="glitch-status">불일치 항목을 수정하고 있습니다...</small>
+        </div>
+      </div>
+
+      <div class="gate-stage gate-stage--success" data-gate-stage="success" hidden>
+        <div class="success-window">
+          <div class="success-window__bar">
+            <span></span><span></span><span></span>
+            <p>INVITATION_REGISTERED.exe</p>
+          </div>
+          <div class="success-window__body">
+            <span class="success-mark" aria-hidden="true">✓</span>
+            <p>아!</p>
+            <h2>
+              융합특성화자유전공학부<br />
+              <strong><span id="success-name"></span> 님</strong>
+            </h2>
+            <p>초대장이 등록되셨어요!<br />즐거운 시간 보내시기 바랍니다!</p>
+            <button class="gate-button gate-button--enter" id="enter-party" type="button">초대장 열기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <header class="topbar site-content">
       <a class="brand" href="#home" aria-label="홈으로 이동">끝과 시작 사이</a>
       <div class="topbar__actions">
         <div class="theme-switch" role="group" aria-label="디자인 선택">
@@ -28,7 +115,7 @@
       </div>
     </header>
 
-    <main>
+    <main class="site-content">
       <section class="hero" id="home" aria-labelledby="hero-title">
         <h1 class="sr-only" id="hero-title">2026 연말 축하 파티</h1>
         <p class="hero__eyebrow">THE VERY LAST, VERY FIRST PARTY</p>
@@ -145,7 +232,7 @@
       </section>
     </main>
 
-    <footer>
+    <footer class="site-content">
       <p>SEE YOU AT THE PARTY</p>
       <p>2026 — 2027</p>
     </footer>
