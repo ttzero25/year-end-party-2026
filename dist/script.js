@@ -6,9 +6,8 @@ const gate = document.querySelector("#invitation-gate");
 const identityForm = document.querySelector("#identity-form");
 const nameInput = document.querySelector("#guest-name");
 const formError = document.querySelector("#form-error");
-const cellProgress = document.querySelector(".cell-progress");
-const cellField = document.querySelector("#cell-progress-field");
-const cellWash = document.querySelector(".cell-progress__wash");
+const whaleProgress = document.querySelector(".whale-progress");
+const whaleFillRect = document.querySelector("#whale-fill-rect");
 const progressValue = document.querySelector("#progress-value");
 const inviteMessage = document.querySelector('[data-scan-message="invite"]');
 const identityMessage = document.querySelector('[data-scan-message="identity"]');
@@ -34,41 +33,6 @@ const stages = document.querySelectorAll("[data-gate-stage]");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const invitation = { department: "컴퓨터학부", name: "" };
-const progressCells = [];
-
-function buildCellField() {
-  if (!cellField) return;
-  const palette = ["#f5ef25", "#ef68a7", "#4f8df7", "#20e766"];
-  const rings = [
-    { radius: 0, count: 1, size: 47 },
-    { radius: 15, count: 7, size: 41 },
-    { radius: 29, count: 12, size: 36 },
-    { radius: 41, count: 17, size: 31 },
-  ];
-
-  rings.forEach((ring, ringIndex) => {
-    for (let index = 0; index < ring.count; index += 1) {
-      const angle = ring.count === 1 ? 0 : (Math.PI * 2 * index) / ring.count + ringIndex * 0.22;
-      const wobble = ring.count === 1 ? 0 : ((index * 17 + ringIndex * 11) % 7) - 3;
-      const radius = ring.radius + wobble * 0.7;
-      const x = 50 + Math.cos(angle) * radius;
-      const y = 50 + Math.sin(angle) * radius;
-      const size = ring.size + ((index * 13 + ringIndex * 5) % 11) - 5;
-      const cell = document.createElement("span");
-      cell.className = "progress-cell";
-      cell.style.setProperty("--x", `${x}%`);
-      cell.style.setProperty("--y", `${y}%`);
-      cell.style.setProperty("--size", `${size}px`);
-      cell.style.setProperty("--rotate", `${(index * 29 + ringIndex * 13) % 90}deg`);
-      cell.style.setProperty("--cell-color", palette[(index + ringIndex) % palette.length]);
-      cell.dataset.threshold = String(Math.max(3, Math.min(98, Math.round(100 - y + wobble))));
-      cellField.appendChild(cell);
-      progressCells.push(cell);
-    }
-  });
-}
-
-buildCellField();
 
 function showStage(stageName) {
   stages.forEach((stage) => {
@@ -76,13 +40,14 @@ function showStage(stageName) {
   });
 }
 
-function updateCellProgress(percent) {
+function updateWhaleProgress(percent, identityProgress = 0) {
   progressValue.textContent = `${percent}%`;
-  cellProgress.setAttribute("aria-valuenow", String(percent));
-  cellWash.style.setProperty("--fill", `${percent}%`);
-  progressCells.forEach((cell) => {
-    cell.classList.toggle("is-filled", Number(cell.dataset.threshold) <= percent);
-  });
+  whaleProgress.setAttribute("aria-valuenow", String(percent));
+  const easedFill = 1 - Math.pow(1 - identityProgress, 2);
+  const fillHeight = 190 * easedFill;
+  whaleFillRect.setAttribute("y", String(220 - fillHeight));
+  whaleFillRect.setAttribute("height", String(fillHeight));
+  whaleProgress.classList.toggle("is-identifying", identityProgress > 0);
 }
 
 function startScan() {
@@ -96,7 +61,8 @@ function startScan() {
     const progress = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 2.4);
     const percent = Math.round(eased * 100);
-    updateCellProgress(percent);
+    const identityProgress = progress <= 0.44 ? 0 : Math.min((progress - 0.44) / 0.56, 1);
+    updateWhaleProgress(percent, identityProgress);
 
     if (progress > 0.44 && !identityActivated) {
       identityActivated = true;
@@ -215,7 +181,7 @@ function reopenInvitation() {
   formError.textContent = "";
   inviteMessage.classList.remove("is-active", "is-done");
   identityMessage.classList.remove("is-active", "is-done");
-  updateCellProgress(0);
+  updateWhaleProgress(0, 0);
   showStage("form");
   gate.classList.remove("is-leaving");
   gate.hidden = false;
