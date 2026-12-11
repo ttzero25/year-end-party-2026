@@ -14,7 +14,13 @@
   <body>
     <header class="topbar">
       <a class="brand" href="#home" aria-label="홈으로 이동">끝과 시작 사이</a>
-      <a class="topbar__link" href="#lineup">PARTY LINE-UP</a>
+      <div class="topbar__actions">
+        <div class="theme-switch" role="group" aria-label="디자인 선택">
+          <button type="button" data-theme-choice="type" aria-pressed="true">TYPE</button>
+          <button type="button" data-theme-choice="night" aria-pressed="false">NIGHT</button>
+        </div>
+        <a class="topbar__link" href="#lineup">PARTY LINE-UP</a>
+      </div>
     </header>
 
     <main>
@@ -138,5 +144,6 @@
       <p>SEE YOU AT THE PARTY</p>
       <p>2026 — 2027</p>
     </footer>
+    <script src="./script.js" defer></script>
   </body>
 </html>
