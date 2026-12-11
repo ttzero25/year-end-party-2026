@@ -2395,3 +2395,131 @@ body.talk-open .site-content {
     right: 16px;
   }
 }
+
+/* Neon whale identity progress: outline first, fill only during identity check. */
+.whale-progress {
+  position: relative;
+  width: min(78vw, 380px);
+  aspect-ratio: 4 / 3;
+  margin: 0 auto 34px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(69, 220, 231, 0.1), transparent 58%),
+    #0b0e12;
+  border: 1px solid rgba(69, 220, 231, 0.34);
+  border-radius: 30px;
+  box-shadow:
+    inset 0 0 50px rgba(69, 220, 231, 0.04),
+    0 0 28px rgba(69, 220, 231, 0.12);
+}
+
+.whale-progress::before {
+  content: "NEON ID SCAN";
+  position: absolute;
+  top: 15px;
+  left: 17px;
+  z-index: 3;
+  color: rgba(69, 220, 231, 0.72);
+  font-family: monospace;
+  font-size: 0.67rem;
+  letter-spacing: 0.14em;
+}
+
+.whale-progress__art {
+  position: absolute;
+  inset: 7% 3% 4%;
+  width: 94%;
+  height: 89%;
+  overflow: visible;
+}
+
+.whale-outline path {
+  fill: none;
+  stroke: url(#whale-neon-gradient);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: whale-outline-pulse 1.7s ease-in-out infinite alternate;
+}
+
+.whale-fill path {
+  fill: url(#whale-neon-gradient);
+  stroke: rgba(255, 255, 255, 0.58);
+  stroke-width: 1.5;
+  filter: url(#whale-neon-glow);
+}
+
+.whale-eye {
+  fill: #070807;
+  stroke: #bdfcff;
+  stroke-width: 2;
+  filter: url(#whale-neon-glow);
+}
+
+.whale-progress.is-identifying .whale-progress__art {
+  animation: whale-float 1.5s ease-in-out infinite alternate;
+}
+
+.whale-progress strong {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  z-index: 4;
+  min-width: 78px;
+  padding: 7px 11px 6px;
+  color: #bdfcff;
+  background: rgba(7, 8, 7, 0.82);
+  border: 1px solid rgba(69, 220, 231, 0.72);
+  border-radius: 999px;
+  font-family: "Black Han Sans", sans-serif;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 0 12px rgba(69, 220, 231, 0.8);
+  box-shadow: 0 0 14px rgba(69, 220, 231, 0.2);
+}
+
+@keyframes whale-outline-pulse {
+  from { opacity: 0.56; filter: drop-shadow(0 0 3px rgba(69, 220, 231, 0.45)); }
+  to { opacity: 1; filter: drop-shadow(0 0 9px rgba(69, 220, 231, 0.9)); }
+}
+
+@keyframes whale-float {
+  from { transform: translateY(2px) rotate(-0.5deg); }
+  to { transform: translateY(-3px) rotate(0.5deg); }
+}
+
+@media (max-width: 520px) {
+  .whale-progress {
+    width: min(88vw, 350px);
+    margin-bottom: 28px;
+    border-radius: 24px;
+  }
+
+  .whale-progress::before {
+    top: 12px;
+    left: 14px;
+    font-size: 0.6rem;
+  }
+
+  .whale-progress strong {
+    right: 12px;
+    bottom: 11px;
+    min-width: 68px;
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .whale-progress {
+    width: min(62dvh, 340px);
+    margin-bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whale-outline path,
+  .whale-progress.is-identifying .whale-progress__art {
+    animation: none;
+  }
+}

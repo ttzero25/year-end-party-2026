@@ -44,9 +44,35 @@
       </div>
 
       <div class="gate-stage gate-stage--scan" data-gate-stage="scan" hidden>
-        <div class="cell-progress" role="progressbar" aria-label="초대장 확인 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="cell-progress__field" id="cell-progress-field" aria-hidden="true"></div>
-          <div class="cell-progress__wash" aria-hidden="true"></div>
+        <div class="whale-progress" role="progressbar" aria-label="본인 확인 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <svg class="whale-progress__art" viewBox="0 0 320 240" aria-hidden="true">
+            <defs>
+              <linearGradient id="whale-neon-gradient" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#45dce7" />
+                <stop offset="0.5" stop-color="#4f8df7" />
+                <stop offset="1" stop-color="#9a80ff" />
+              </linearGradient>
+              <filter id="whale-neon-glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <clipPath id="whale-fill-clip">
+                <rect id="whale-fill-rect" x="0" y="240" width="320" height="0" />
+              </clipPath>
+            </defs>
+
+            <g class="whale-outline" filter="url(#whale-neon-glow)">
+              <path d="M35 132C47 92 91 66 151 68C194 69 222 88 235 116C250 101 270 99 288 108C278 120 278 135 290 147C271 153 250 147 235 137C219 168 181 184 137 184C87 184 50 167 35 132Z" />
+              <path d="M130 169C143 193 166 205 191 201C178 183 164 169 148 158" />
+              <path d="M145 69C143 54 137 44 127 36M149 67C155 52 165 43 177 38M147 64V39" />
+            </g>
+
+            <g class="whale-fill" clip-path="url(#whale-fill-clip)">
+              <path d="M35 132C47 92 91 66 151 68C194 69 222 88 235 116C250 101 270 99 288 108C278 120 278 135 290 147C271 153 250 147 235 137C219 168 181 184 137 184C87 184 50 167 35 132Z" />
+              <path d="M130 169C143 193 166 205 191 201C178 183 164 169 148 158Z" />
+            </g>
+            <circle class="whale-eye" cx="94" cy="116" r="4" />
+          </svg>
           <strong id="progress-value">0%</strong>
         </div>
         <div class="scan-messages" aria-live="polite">
