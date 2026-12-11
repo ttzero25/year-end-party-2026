@@ -267,6 +267,10 @@ body.gate-active .site-content {
   background: var(--gate-yellow);
 }
 
+.gate-stage[hidden] {
+  display: none !important;
+}
+
 .gate-stage--scan {
   display: flex;
   flex-direction: column;
