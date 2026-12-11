@@ -100,14 +100,13 @@
     </section>
 
     <section class="talk-modal" id="talk-modal" aria-labelledby="talk-modal-title" hidden>
-      <button class="talk-modal__backdrop" type="button" data-close-talk aria-label="이야기 주제 창 닫기"></button>
-      <div class="talk-drawer" role="dialog" aria-modal="true">
+      <div class="talk-drawer">
         <div class="talk-drawer__header">
           <div>
             <p>TALK TOPIC DRAW</p>
             <h2 id="talk-modal-title">오늘의 이야기 뽑기</h2>
           </div>
-          <button class="talk-close" type="button" data-close-talk aria-label="닫기">×</button>
+          <button class="talk-close" type="button" data-close-talk aria-label="메인 화면으로 돌아가기">←</button>
         </div>
 
         <button class="talk-trigger" id="talk-trigger" type="button">
@@ -133,10 +132,6 @@
     <header class="topbar site-content">
       <a class="brand" href="#home" aria-label="홈으로 이동">끝과 시작 사이</a>
       <div class="topbar__actions">
-        <div class="theme-switch" role="group" aria-label="디자인 선택">
-          <button type="button" data-theme-choice="type" aria-pressed="true">TYPE</button>
-          <button type="button" data-theme-choice="night" aria-pressed="false">NIGHT</button>
-        </div>
         <div class="party-banners" aria-label="파티 프로그램: 토크, 게임, 초대">
           <button class="party-banner party-banner--talk" id="open-talk" type="button">TALK</button>
           <span class="party-banner party-banner--game">GAME</span>

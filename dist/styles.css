@@ -870,15 +870,15 @@ a {
   transform: rotate(-1deg);
 }
 
-.party-banners:hover .party-banner--talk {
+.party-banner--talk:hover {
   transform: rotate(-5deg) translateY(-2px);
 }
 
-.party-banners:hover .party-banner--game {
+.party-banner--game:hover {
   transform: rotate(4deg) translateY(-3px);
 }
 
-.party-banners:hover .party-banner--invite {
+.party-banner--invite:hover {
   transform: rotate(-3deg) translateY(-2px);
 }
 
@@ -1600,7 +1600,7 @@ body[data-theme] button.party-banner:focus-visible {
   outline-offset: 3px;
 }
 
-body[data-theme] .party-banners:hover .party-banner {
+body[data-theme] .party-banner:hover {
   transform: translateY(-2px);
   filter: brightness(1.12);
 }
@@ -2297,5 +2297,101 @@ body.talk-open {
 @media (prefers-reduced-motion: reduce) {
   .talk-paper.is-unfolding {
     animation-duration: 80ms;
+  }
+}
+
+/* TALK is a dedicated full-page view, not a modal over the home screen. */
+body.talk-open .site-content {
+  display: none;
+}
+
+.talk-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: block;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #070807;
+  animation: talk-page-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.talk-drawer {
+  width: 100%;
+  max-width: none;
+  min-height: 100dvh;
+  padding: clamp(24px, 4vw, 48px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.talk-drawer__header {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+}
+
+.talk-close {
+  order: -1;
+  margin-right: auto;
+  font-size: 1.45rem;
+}
+
+.talk-drawer__header > div {
+  text-align: right;
+}
+
+.talk-trigger {
+  right: auto;
+  left: 50%;
+  width: min(calc(100% - 48px), 780px);
+  transform: translateX(-50%);
+}
+
+.talk-trigger:hover {
+  transform: translateX(-50%) translateY(-3px);
+}
+
+.number-draw {
+  right: auto;
+  left: 50%;
+  width: min(calc(100% - 48px), 780px);
+  transform: translateX(-50%);
+}
+
+.number-draw.is-complete {
+  transform: translateX(-50%) scale(1.12);
+}
+
+.talk-again {
+  right: max(28px, calc((100% - 1120px) / 2));
+}
+
+@keyframes talk-page-in {
+  from { opacity: 0; transform: translateX(5vw); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 520px) {
+  .talk-drawer {
+    padding: calc(18px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .talk-drawer__header {
+    align-items: center;
+  }
+
+  .talk-close {
+    margin-right: 0;
+  }
+
+  .talk-trigger,
+  .number-draw {
+    width: calc(100% - 32px);
+  }
+
+  .talk-again {
+    right: 16px;
   }
 }

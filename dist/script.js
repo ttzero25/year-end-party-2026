@@ -1,29 +1,6 @@
-const themeButtons = document.querySelectorAll("[data-theme-choice]");
 const themeColor = document.querySelector('meta[name="theme-color"]');
-
-function setTheme(theme) {
-  document.body.dataset.theme = theme;
-  themeColor?.setAttribute("content", theme === "night" ? "#09090c" : "#e9ff3e");
-  themeButtons.forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
-  });
-  try {
-    localStorage.setItem("party-theme", theme);
-  } catch {
-    // The design still works when storage is unavailable.
-  }
-}
-
-let savedTheme = "type";
-try {
-  savedTheme = localStorage.getItem("party-theme") || "type";
-} catch {
-  savedTheme = "type";
-}
-setTheme(savedTheme === "night" ? "night" : "type");
-themeButtons.forEach((button) => {
-  button.addEventListener("click", () => setTheme(button.dataset.themeChoice));
-});
+document.body.dataset.theme = "type";
+themeColor?.setAttribute("content", "#070807");
 
 const gate = document.querySelector("#invitation-gate");
 const identityForm = document.querySelector("#identity-form");
@@ -288,18 +265,34 @@ function resetTalkDraw() {
   talkAgainButton.classList.remove("is-ready");
 }
 
-function openTalk() {
+function showTalkView() {
   resetTalkDraw();
   talkModal.hidden = false;
   document.body.classList.add("talk-open");
+  window.scrollTo({ top: 0, behavior: "auto" });
   window.requestAnimationFrame(() => talkTrigger.focus({ preventScroll: true }));
 }
 
-function closeTalk() {
+function hideTalkView() {
   clearTalkTimers();
   talkModal.hidden = true;
   document.body.classList.remove("talk-open");
   openTalkButton?.focus({ preventScroll: true });
+}
+
+function openTalk() {
+  if (window.location.hash !== "#talk") {
+    window.history.pushState({ view: "talk" }, "", "#talk");
+  }
+  showTalkView();
+}
+
+function closeTalk() {
+  if (window.location.hash === "#talk") {
+    window.history.back();
+  } else {
+    hideTalkView();
+  }
 }
 
 function pickTalkIndex() {
@@ -362,4 +355,12 @@ closeTalkButtons.forEach((button) => button.addEventListener("click", closeTalk)
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !talkModal.hidden) closeTalk();
+});
+
+window.addEventListener("popstate", () => {
+  if (window.location.hash === "#talk") {
+    showTalkView();
+  } else {
+    hideTalkView();
+  }
 });
