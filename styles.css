@@ -268,6 +268,11 @@ body.gate-active .site-content {
 }
 
 .gate-stage--scan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(76svh, 680px);
   text-align: center;
 }
 
@@ -582,7 +587,8 @@ body.gate-active .site-content {
   .identity-form { padding: 20px 17px; }
   .department-toggle span { min-height: 42px; padding-inline: 4px; font-size: 0.77rem; }
   .choice-buttons { grid-template-columns: 1fr; }
-  .cell-progress { width: min(82vw, 330px); margin-top: 8vh; }
+  .gate-stage--scan { min-height: 100svh; }
+  .cell-progress { width: min(82vw, 330px); margin: 0 auto 30px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
