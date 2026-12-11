@@ -41,6 +41,17 @@ const glitchDepartment = document.querySelector("#glitch-department");
 const glitchStatus = document.querySelector("#glitch-status");
 const successName = document.querySelector("#success-name");
 const enterPartyButton = document.querySelector("#enter-party");
+const reopenInviteButton = document.querySelector("#reopen-invite");
+const openTalkButton = document.querySelector("#open-talk");
+const talkModal = document.querySelector("#talk-modal");
+const talkTrigger = document.querySelector("#talk-trigger");
+const numberDraw = document.querySelector("#number-draw");
+const talkNumber = document.querySelector("#talk-number");
+const talkPaper = document.querySelector("#talk-paper");
+const talkPaperNumber = document.querySelector("#talk-paper-number");
+const talkTopic = document.querySelector("#talk-topic");
+const talkAgainButton = document.querySelector("#talk-again");
+const closeTalkButtons = document.querySelectorAll("[data-close-talk]");
 const correctionButtons = document.querySelectorAll("[data-correction-choice]");
 const stages = document.querySelectorAll("[data-gate-stage]");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -179,7 +190,7 @@ function runCorrection(choice) {
     glitchStatus.textContent = "수정 완료. 초대장을 다시 등록합니다.";
     window.setTimeout(() => {
       showStage("success");
-      window.setTimeout(enterParty, reducedMotion ? 1200 : 3800);
+      autoEnterTimer = window.setTimeout(enterParty, reducedMotion ? 1200 : 3800);
     }, reducedMotion ? 250 : 900);
   }, reducedMotion ? 80 : 95);
 }
@@ -189,9 +200,15 @@ correctionButtons.forEach((button) => {
 });
 
 let partyEntered = false;
+let autoEnterTimer = null;
+
 function enterParty() {
   if (partyEntered) return;
   partyEntered = true;
+  if (autoEnterTimer) {
+    window.clearTimeout(autoEnterTimer);
+    autoEnterTimer = null;
+  }
   gate.classList.add("is-leaving");
   document.querySelectorAll(".site-content").forEach((element) => {
     element.style.visibility = "visible";
@@ -199,10 +216,150 @@ function enterParty() {
 
   window.setTimeout(() => {
     document.body.classList.remove("gate-active");
-    gate.remove();
+    gate.hidden = true;
+    gate.classList.remove("is-leaving");
     window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
     document.querySelector(".brand")?.focus({ preventScroll: true });
   }, reducedMotion ? 120 : 780);
 }
 
 enterPartyButton?.addEventListener("click", enterParty);
+
+function reopenInvitation() {
+  if (autoEnterTimer) {
+    window.clearTimeout(autoEnterTimer);
+    autoEnterTimer = null;
+  }
+
+  partyEntered = false;
+  invitation.department = "컴퓨터학부";
+  invitation.name = "";
+  identityForm.reset();
+  formError.textContent = "";
+  inviteMessage.classList.remove("is-active", "is-done");
+  identityMessage.classList.remove("is-active", "is-done");
+  updateCellProgress(0);
+  showStage("form");
+  gate.classList.remove("is-leaving");
+  gate.hidden = false;
+  document.body.classList.add("gate-active");
+  document.querySelectorAll(".site-content").forEach((element) => {
+    element.style.removeProperty("visibility");
+  });
+  window.scrollTo({ top: 0, behavior: "auto" });
+  window.requestAnimationFrame(() => nameInput.focus({ preventScroll: true }));
+}
+
+reopenInviteButton?.addEventListener("click", reopenInvitation);
+
+const talkTopics = [
+  { topic: "올해 내가 가장 잘했다고 생각하는 선택은?", color: "#f5ef25", ink: "#070807" },
+  { topic: "최근 예상하지 못하게 크게 웃었던 순간은?", color: "#ef68a7", ink: "#070807" },
+  { topic: "지금 당장 함께 떠난다면 어디로 가고 싶어?", color: "#4f8df7", ink: "#070807" },
+  { topic: "요즘 가장 자주 듣는 노래 한 곡을 추천한다면?", color: "#20e766", ink: "#070807" },
+  { topic: "학창 시절을 떠올리면 가장 먼저 생각나는 장면은?", color: "#ff8c42", ink: "#070807" },
+  { topic: "내년에 꼭 한 번 해보고 싶은 일은?", color: "#9a80ff", ink: "#070807" },
+  { topic: "아무도 잘 모르는 나만의 소소한 특기는?", color: "#45dce7", ink: "#070807" },
+  { topic: "최근 새롭게 좋아하게 된 것은 무엇이야?", color: "#f8f8f2", ink: "#070807" },
+  { topic: "과거의 나에게 딱 한 문장을 보낼 수 있다면?", color: "#f5ef25", ink: "#070807" },
+  { topic: "우리와 다시 만나서 가장 반가웠던 순간은?", color: "#ef68a7", ink: "#070807" },
+  { topic: "요즘 나를 가장 설레게 하는 계획은?", color: "#4f8df7", ink: "#070807" },
+  { topic: "오늘 꼭 사진으로 남기고 싶은 순간은?", color: "#20e766", ink: "#070807" },
+];
+
+let talkRollTimer = null;
+let talkRevealTimer = null;
+let lastTalkIndex = -1;
+
+function clearTalkTimers() {
+  if (talkRollTimer) window.clearInterval(talkRollTimer);
+  if (talkRevealTimer) window.clearTimeout(talkRevealTimer);
+  talkRollTimer = null;
+  talkRevealTimer = null;
+}
+
+function resetTalkDraw() {
+  clearTalkTimers();
+  talkTrigger.hidden = false;
+  numberDraw.hidden = true;
+  numberDraw.classList.remove("is-complete");
+  talkNumber.textContent = "?";
+  talkPaper.classList.remove("is-unfolding");
+  talkAgainButton.classList.remove("is-ready");
+}
+
+function openTalk() {
+  resetTalkDraw();
+  talkModal.hidden = false;
+  document.body.classList.add("talk-open");
+  window.requestAnimationFrame(() => talkTrigger.focus({ preventScroll: true }));
+}
+
+function closeTalk() {
+  clearTalkTimers();
+  talkModal.hidden = true;
+  document.body.classList.remove("talk-open");
+  openTalkButton?.focus({ preventScroll: true });
+}
+
+function pickTalkIndex() {
+  let next = Math.floor(Math.random() * talkTopics.length);
+  if (talkTopics.length > 1 && next === lastTalkIndex) {
+    next = (next + 1 + Math.floor(Math.random() * (talkTopics.length - 1))) % talkTopics.length;
+  }
+  lastTalkIndex = next;
+  return next;
+}
+
+function startTalkDraw() {
+  clearTalkTimers();
+  talkTrigger.hidden = true;
+  numberDraw.hidden = false;
+  numberDraw.classList.remove("is-complete");
+  talkPaper.classList.remove("is-unfolding");
+  talkAgainButton.classList.remove("is-ready");
+
+  const finalIndex = pickTalkIndex();
+  const finalNumber = finalIndex + 1;
+  const ticks = reducedMotion ? 3 : 18;
+  let tick = 0;
+
+  talkRollTimer = window.setInterval(() => {
+    tick += 1;
+    talkNumber.textContent = String(Math.floor(Math.random() * talkTopics.length) + 1).padStart(2, "0");
+
+    if (tick < ticks) return;
+    window.clearInterval(talkRollTimer);
+    talkRollTimer = null;
+    talkNumber.textContent = String(finalNumber).padStart(2, "0");
+
+    const selected = talkTopics[finalIndex];
+    talkPaperNumber.textContent = `NO. ${String(finalNumber).padStart(2, "0")}`;
+    talkTopic.textContent = selected.topic;
+    talkPaper.style.setProperty("--paper-color", selected.color);
+    talkPaper.style.setProperty("--paper-ink", selected.ink);
+
+    talkRevealTimer = window.setTimeout(() => {
+      numberDraw.classList.add("is-complete");
+      talkPaper.classList.remove("is-unfolding");
+      void talkPaper.offsetWidth;
+      talkPaper.classList.add("is-unfolding");
+      talkRevealTimer = window.setTimeout(() => {
+        talkAgainButton.classList.add("is-ready");
+        talkAgainButton.focus({ preventScroll: true });
+      }, reducedMotion ? 120 : 1200);
+    }, reducedMotion ? 100 : 420);
+  }, reducedMotion ? 60 : 75);
+}
+
+openTalkButton?.addEventListener("click", openTalk);
+talkTrigger?.addEventListener("click", startTalkDraw);
+talkAgainButton?.addEventListener("click", () => {
+  resetTalkDraw();
+  talkTrigger.focus({ preventScroll: true });
+});
+closeTalkButtons.forEach((button) => button.addEventListener("click", closeTalk));
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !talkModal.hidden) closeTalk();
+});

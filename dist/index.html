@@ -99,6 +99,37 @@
       </div>
     </section>
 
+    <section class="talk-modal" id="talk-modal" aria-labelledby="talk-modal-title" hidden>
+      <button class="talk-modal__backdrop" type="button" data-close-talk aria-label="이야기 주제 창 닫기"></button>
+      <div class="talk-drawer" role="dialog" aria-modal="true">
+        <div class="talk-drawer__header">
+          <div>
+            <p>TALK TOPIC DRAW</p>
+            <h2 id="talk-modal-title">오늘의 이야기 뽑기</h2>
+          </div>
+          <button class="talk-close" type="button" data-close-talk aria-label="닫기">×</button>
+        </div>
+
+        <button class="talk-trigger" id="talk-trigger" type="button">
+          <strong>여기를 눌러 보세요!</strong>
+          <span>랜덤 숫자가 하나 뽑힐거에요.</span>
+        </button>
+
+        <div class="number-draw" id="number-draw" aria-live="polite" hidden>
+          <p>번호를 뽑고 있어요</p>
+          <strong id="talk-number">?</strong>
+        </div>
+
+        <article class="talk-paper" id="talk-paper" aria-live="polite">
+          <span class="talk-paper__number" id="talk-paper-number">NO. 01</span>
+          <p id="talk-topic">이야기 주제를 준비하고 있어요.</p>
+          <small>천천히, 누구부터든 시작해보세요.</small>
+        </article>
+
+        <button class="talk-again" id="talk-again" type="button">다른 주제 뽑기</button>
+      </div>
+    </section>
+
     <header class="topbar site-content">
       <a class="brand" href="#home" aria-label="홈으로 이동">끝과 시작 사이</a>
       <div class="topbar__actions">
@@ -107,9 +138,9 @@
           <button type="button" data-theme-choice="night" aria-pressed="false">NIGHT</button>
         </div>
         <div class="party-banners" aria-label="파티 프로그램: 토크, 게임, 초대">
-          <span class="party-banner party-banner--talk">TALK</span>
+          <button class="party-banner party-banner--talk" id="open-talk" type="button">TALK</button>
           <span class="party-banner party-banner--game">GAME</span>
-          <span class="party-banner party-banner--invite">INVITE</span>
+          <button class="party-banner party-banner--invite" id="reopen-invite" type="button">INVITE</button>
         </div>
         <a class="topbar__link" href="#lineup">PARTY LINE-UP</a>
       </div>
@@ -168,10 +199,10 @@
           <div class="marquee-row">
             <div class="marquee-track marquee-track--left">
               <div class="marquee-copy">
-                <span>굿바이교환학생</span><em>겸</em><span>융특여자재결합기념</span><b>✦</b>
+                <span>굿바이교환학생</span><em>겸</em><span>융특여자재결합기념</span><em>겸</em><span>융특23재결합희망해요기원해요소망해요</span><b>✦</b>
               </div>
               <div class="marquee-copy" aria-hidden="true">
-                <span>굿바이교환학생</span><em>겸</em><span>융특여자재결합기념</span><b>✦</b>
+                <span>굿바이교환학생</span><em>겸</em><span>융특여자재결합기념</span><em>겸</em><span>융특23재결합희망해요기원해요소망해요</span><b>✦</b>
               </div>
             </div>
           </div>
