@@ -98,6 +98,57 @@ a {
   outline-offset: 3px;
 }
 
+.party-banners {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.party-banner {
+  display: inline-grid;
+  place-items: center;
+  min-width: 56px;
+  padding: 7px 9px 6px;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font-family: "Black Han Sans", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.party-banner--talk {
+  color: white;
+  background: var(--pink);
+  transform: rotate(-3deg);
+}
+
+.party-banner--game {
+  background: var(--acid);
+  transform: rotate(2deg) translateY(-1px);
+}
+
+.party-banner--invite {
+  color: white;
+  background: var(--blue);
+  transform: rotate(-1deg);
+}
+
+.party-banners:hover .party-banner--talk {
+  transform: rotate(-5deg) translateY(-2px);
+}
+
+.party-banners:hover .party-banner--game {
+  transform: rotate(4deg) translateY(-3px);
+}
+
+.party-banners:hover .party-banner--invite {
+  transform: rotate(-3deg) translateY(-2px);
+}
+
 .brand {
   font-family: "Black Han Sans", sans-serif;
   letter-spacing: -0.02em;
@@ -419,6 +470,28 @@ body[data-theme="night"] .theme-switch button[aria-pressed="true"] {
   box-shadow: 0 0 18px rgba(199, 255, 53, 0.38);
 }
 
+body[data-theme="night"] .party-banner {
+  border-color: currentColor;
+  box-shadow: 0 0 14px currentColor;
+}
+
+body[data-theme="night"] .party-banner--talk {
+  color: var(--pink);
+  background: transparent;
+}
+
+body[data-theme="night"] .party-banner--game {
+  color: #09090c;
+  background: var(--acid);
+  border-color: var(--acid);
+  box-shadow: 0 0 14px rgba(199, 255, 53, 0.55);
+}
+
+body[data-theme="night"] .party-banner--invite {
+  color: #bca8ff;
+  background: transparent;
+}
+
 body[data-theme="night"] .hero {
   background:
     radial-gradient(circle at 20% 25%, rgba(255, 79, 133, 0.2), transparent 22rem),
@@ -593,9 +666,30 @@ body[data-theme="night"] footer {
     display: none;
   }
 
+  .brand {
+    display: none;
+  }
+
+  .topbar__actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
   .theme-switch button {
-    min-width: 54px;
-    padding-inline: 8px;
+    min-width: 48px;
+    padding-inline: 6px;
+  }
+
+  .party-banners {
+    gap: 3px;
+  }
+
+  .party-banner {
+    min-width: 46px;
+    padding: 7px 6px 6px;
+    font-size: 0.68rem;
+    box-shadow: 1px 1px 0 var(--ink);
   }
 
   .hero {
